@@ -1,10 +1,16 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { appShellStyles } from '@/assets/dummyStyles';
 import { useAuth } from '@/context/AuthContext';
+import {
+  clearIntegrationSession,
+  getIntegrationSessionRaw,
+  INTEGRATION_SESSION_EVENT,
+  parseIntegrationSession,
+} from '@/lib/integrationSession';
 
 const AdminIcon = ({ className = "w-5 h-5" }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -94,10 +100,30 @@ const SidebarLink = ({ to, icon, children, collapsed, isActive, onNavigate }) =>
   </Link>
 );
 
+const subscribeIntegrationSession = (callback) => {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener(INTEGRATION_SESSION_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(INTEGRATION_SESSION_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+};
+
+const getIntegrationSnapshot = () => getIntegrationSessionRaw();
+const getServerIntegrationSnapshot = () => null;
+
 const AppShell = ({ children }) => {
   const router = useRouter();
   const pathname = usePathname();
   const { signOut, user } = useAuth();
+  const integrationRaw = useSyncExternalStore(
+    subscribeIntegrationSession,
+    getIntegrationSnapshot,
+    getServerIntegrationSnapshot
+  );
+  const integrationSession = parseIntegrationSession(integrationRaw);
+  const isFocusedHandoff = Boolean(integrationSession?.returnUrl);
 
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -194,6 +220,65 @@ const AppShell = ({ children }) => {
   };
 
   const isLinkActive = (to) => pathname === to || pathname.startsWith(`${to}/`);
+
+  if (isFocusedHandoff) {
+    const sourceLabel = integrationSession.source || "Hisab";
+    return (
+      <div className={appShellStyles.root}>
+        <div className="min-h-screen flex flex-col">
+          <header
+            className={`${appShellStyles.header} ${
+              scrolled ? appShellStyles.headerScrolled : appShellStyles.headerNotScrolled
+            }`}
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <a
+                href={integrationSession.returnUrl}
+                onClick={() => clearIntegrationSession()}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:bg-slate-50"
+              >
+                <span aria-hidden="true">←</span>
+                <span>
+                  Back to <span className="capitalize">{sourceLabel}</span>
+                </span>
+              </a>
+              <div className="hidden sm:flex items-center gap-2 min-w-0">
+                <img
+                  src="/logo.png"
+                  alt="PromptToInvoice logo"
+                  className="h-7 w-7 rounded-lg object-contain"
+                />
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-slate-900">
+                    Branded / AI Invoice Studio
+                  </p>
+                  <p className="truncate text-[11px] text-slate-500">
+                    Connected from <span className="capitalize font-semibold">{sourceLabel}</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className={appShellStyles.userSectionDesktop}>
+              <div className={appShellStyles.userInfo}>
+                <div className={appShellStyles.userName}>{displayName}</div>
+                <div className={appShellStyles.userEmail}>{user?.email}</div>
+              </div>
+              <div className={appShellStyles.userAvatarContainer}>
+                <div className={appShellStyles.userAvatar}>{initials()}</div>
+              </div>
+            </div>
+          </header>
+
+          <main className={appShellStyles.main}>
+            <div className={`${appShellStyles.mainContainer} mx-auto max-w-7xl`}>
+              {children}
+            </div>
+          </main>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={appShellStyles.root}>

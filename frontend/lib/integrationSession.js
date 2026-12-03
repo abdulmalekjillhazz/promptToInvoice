@@ -1,4 +1,11 @@
 const STORAGE_KEY = "prompttoinvoice:integration_session";
+export const INTEGRATION_SESSION_EVENT = "prompttoinvoice:integration_session";
+
+function notifySessionChange() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(INTEGRATION_SESSION_EVENT));
+  }
+}
 
 export function setIntegrationSession(session) {
   if (!session || typeof session !== "object" || !session.returnUrl) return;
@@ -13,6 +20,7 @@ export function setIntegrationSession(session) {
         hasWebhook: Boolean(session.hasWebhook),
       })
     );
+    notifySessionChange();
   } catch {
     /* ignore storage errors */
   }
@@ -45,6 +53,7 @@ export function getIntegrationSession() {
 export function clearIntegrationSession() {
   try {
     sessionStorage.removeItem(STORAGE_KEY);
+    notifySessionChange();
   } catch {
     /* ignore storage errors */
   }
