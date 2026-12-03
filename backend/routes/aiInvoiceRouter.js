@@ -61,13 +61,11 @@ const invoiceUpload = multer({
   },
 });
 
-const API_KEY = process.env.GEMINI_API_KEY;
-
-if (!API_KEY) {
-  console.warn("No Gemini API key found in .env");
+function getGeminiClient() {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return null;
+  return new GoogleGenAI({ apiKey });
 }
-
-const ai = new GoogleGenAI({ apiKey: API_KEY });
 
 // Use only valid/current model names you want to try
 const MODEL_CANDIDATES = [
@@ -161,7 +159,7 @@ function classifyGeminiError(err) {
   };
 }
 
-async function tryGenerateWithModel(modelName, parts) {
+async function tryGenerateWithModel(ai, modelName, parts) {
   const response = await ai.models.generateContent({
     model: modelName,
     contents: [{ role: "user", parts }],
@@ -292,7 +290,8 @@ aiInvoiceRouter.post(
   parseInvoiceUploads,
   async (req, res) => {
   try {
-    if (!API_KEY) {
+    const ai = getGeminiClient();
+    if (!ai) {
       return res.status(500).json({
         success: false,
         message: "Server configuration failed: no Gemini API key found.",
@@ -337,7 +336,7 @@ aiInvoiceRouter.post(
 
     for (const modelName of MODEL_CANDIDATES) {
       try {
-        const result = await tryGenerateWithModel(modelName, promptParts);
+        const result = await tryGenerateWithModel(ai, modelName, promptParts);
         lastText = result.text;
         usedModel = result.modelName;
         break;

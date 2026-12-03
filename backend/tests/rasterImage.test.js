@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   detectRasterFormat,
+  encodeRasterDataUrl,
   getRasterFormatFromMetadata,
   validateRasterImage,
 } from "../utils/rasterImage.js";
@@ -19,11 +20,22 @@ test("accepts supported raster images only when metadata and content match", () 
   assert.equal(detectRasterFormat(pngBuffer).mimeType, "image/png");
   assert.equal(validateRasterImage(file).extension, ".png");
   assert.equal(
+    encodeRasterDataUrl(file),
+    `data:image/png;base64,${pngBuffer.toString("base64")}`
+  );
+  assert.equal(
     validateRasterImage({ ...file, originalname: "brand.svg" }),
     null
   );
   assert.equal(
     validateRasterImage({
+      ...file,
+      buffer: Buffer.from("<svg><script>alert(1)</script></svg>"),
+    }),
+    null
+  );
+  assert.equal(
+    encodeRasterDataUrl({
       ...file,
       buffer: Buffer.from("<svg><script>alert(1)</script></svg>"),
     }),

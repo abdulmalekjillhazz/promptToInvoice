@@ -1,8 +1,11 @@
 const configuredApiBase = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+const fallbackApiBase =
+  process.env.NODE_ENV === "production" ? "" : "http://localhost:4000";
 
-export const API_BASE = (
-  configuredApiBase || "http://localhost:4000"
-).replace(/\/+$/, "");
+export const API_BASE = (configuredApiBase || fallbackApiBase).replace(
+  /\/+$/,
+  ""
+);
 
 export function resolveImageUrl(url) {
   if (!url) return null;
@@ -25,7 +28,9 @@ export function resolveImageUrl(url) {
     }
   }
 
-  return `${API_BASE}/${s.replace(/^\/+/, "")}`;
+  return API_BASE
+    ? `${API_BASE}/${s.replace(/^\/+/, "")}`
+    : `/${s.replace(/^\/+/, "")}`;
 }
 
 export function mapBusinessProfileForAi(profile) {
@@ -53,6 +58,11 @@ export function mapBusinessProfileForAi(profile) {
 }
 
 export async function generateInvoiceWithAi({ token, prompt, files = {} }) {
+  if (!API_BASE) {
+    throw new Error(
+      "Backend API URL is not configured (set NEXT_PUBLIC_API_BASE_URL)."
+    );
+  }
   const formData = new FormData();
   formData.append("prompt", prompt);
   Object.entries(files).forEach(([field, file]) => {

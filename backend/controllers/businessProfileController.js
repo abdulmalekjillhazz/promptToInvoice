@@ -1,10 +1,17 @@
 import BusinessProfile from "../models/businessProfileModel.js";
 
-const API_BASE =
-  process.env.PUBLIC_API_BASE_URL || "http://localhost:4000";
+const API_BASE = (
+  process.env.PUBLIC_API_BASE_URL || "http://localhost:4000"
+).replace(/\/+$/, "");
+
+function resolveUploadedFileUrl(file) {
+  if (!file) return null;
+  if (file.dataUrl) return file.dataUrl;
+  if (file.filename) return `${API_BASE}/uploads/${file.filename}`;
+  return null;
+}
 
 // file to url
-
 function uploadedFilesToUrls(req) {
   const urls = {};
   if (!req.files) return urls;
@@ -13,9 +20,13 @@ function uploadedFilesToUrls(req) {
   const stampArr = req.files.stampName || req.files.stamp || req.files.stampUrl || [];
   const sigArr = req.files.signatureNameMeta || req.files.signature || req.files.signatureUrl || [];
 
-  if (logoArr[0]) urls.logoUrl = `${API_BASE}/uploads/${logoArr[0].filename}`;
-  if (stampArr[0]) urls.stampUrl = `${API_BASE}/uploads/${stampArr[0].filename}`;
-  if (sigArr[0]) urls.signatureUrl = `${API_BASE}/uploads/${sigArr[0].filename}`;
+  const logoUrl = resolveUploadedFileUrl(logoArr[0]);
+  const stampUrl = resolveUploadedFileUrl(stampArr[0]);
+  const signatureUrl = resolveUploadedFileUrl(sigArr[0]);
+
+  if (logoUrl) urls.logoUrl = logoUrl;
+  if (stampUrl) urls.stampUrl = stampUrl;
+  if (signatureUrl) urls.signatureUrl = signatureUrl;
 
   return urls;
 }

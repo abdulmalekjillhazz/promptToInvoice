@@ -93,6 +93,12 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(
     async ({ email, password }) => {
+      if (!API_BASE) {
+        return {
+          ok: false,
+          error: "Backend API URL is not configured (set NEXT_PUBLIC_API_BASE_URL).",
+        };
+      }
       try {
         const res = await fetch(`${API_BASE}/api/auth/login`, {
           method: "POST",
@@ -114,6 +120,12 @@ export function AuthProvider({ children }) {
 
   const register = useCallback(
     async ({ name, email, password }) => {
+      if (!API_BASE) {
+        return {
+          ok: false,
+          error: "Backend API URL is not configured (set NEXT_PUBLIC_API_BASE_URL).",
+        };
+      }
       try {
         const res = await fetch(`${API_BASE}/api/auth/register`, {
           method: "POST",

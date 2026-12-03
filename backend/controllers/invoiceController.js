@@ -3,8 +3,9 @@ import Invoice from "../models/invoiceModel.js";
 import path from "path";
 import { computeInvoiceTotals } from "../utils/invoiceMath.js";
 
-const API_BASE =
-  process.env.PUBLIC_API_BASE_URL || "http://localhost:4000";
+const API_BASE = (
+  process.env.PUBLIC_API_BASE_URL || "http://localhost:4000"
+).replace(/\/+$/, "");
 
 function parseItemField(val) {
   if (!val) return [];

@@ -63,3 +63,9 @@ export function validateRasterImage(file) {
   const detected = detectRasterFormat(file?.buffer);
   return declared && declared === detected ? detected : null;
 }
+
+export function encodeRasterDataUrl(file) {
+  const format = validateRasterImage(file);
+  if (!format) return null;
+  return `data:${format.mimeType};base64,${file.buffer.toString("base64")}`;
+}

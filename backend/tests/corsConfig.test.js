@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getAllowedOrigins } from "../utils/corsConfig.js";
+import { getAllowedOrigins, isOriginAllowed } from "../utils/corsConfig.js";
 
 test("production CORS uses only explicitly configured origins", () => {
   const origins = getAllowedOrigins(
     "production",
-    "https://app.example.com, https://admin.example.com "
+    "https://app.example.com/, https://admin.example.com "
   );
 
   assert.deepEqual([...origins], [
@@ -13,6 +13,17 @@ test("production CORS uses only explicitly configured origins", () => {
     "https://admin.example.com",
   ]);
   assert.equal(origins.has("http://localhost:5173"), false);
+  assert.equal(isOriginAllowed("https://app.example.com", origins), true);
+  assert.equal(isOriginAllowed("https://app.example.com/", origins), true);
+  assert.equal(isOriginAllowed("https://other.example.com", origins), false);
+});
+
+test("wildcard subdomain patterns match only valid subdomains", () => {
+  const origins = getAllowedOrigins("production", "https://*.vercel.app");
+
+  assert.equal(isOriginAllowed("https://prompt-invoice.vercel.app", origins), true);
+  assert.equal(isOriginAllowed("https://evil-vercel.app", origins), false);
+  assert.equal(isOriginAllowed("http://prompt-invoice.vercel.app", origins), false);
 });
 
 test("development CORS retains the local frontend origins", () => {
