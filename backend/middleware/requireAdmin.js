@@ -1,5 +1,7 @@
 export function requireAdmin(req, res, next) {
-  const configuredEmail = String(process.env.ADMIN_EMAIL || "")
+  const configuredEmail = String(
+    process.env.ADMIN_EMAIL || process.env.SUPER_ADMIN_EMAIL || ""
+  )
     .trim()
     .toLowerCase();
 

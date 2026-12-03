@@ -59,9 +59,14 @@ test("admin access rejects regular users even when their email matches", (t) => 
 
 test("admin access fails closed when the admin address is missing", (t) => {
   const previousEmail = process.env.ADMIN_EMAIL;
+  const previousSuperEmail = process.env.SUPER_ADMIN_EMAIL;
   delete process.env.ADMIN_EMAIL;
+  delete process.env.SUPER_ADMIN_EMAIL;
   t.after(() => {
     if (previousEmail !== undefined) process.env.ADMIN_EMAIL = previousEmail;
+    if (previousSuperEmail !== undefined) {
+      process.env.SUPER_ADMIN_EMAIL = previousSuperEmail;
+    }
   });
 
   const response = makeResponse();
@@ -72,4 +77,29 @@ test("admin access fails closed when the admin address is missing", (t) => {
   );
 
   assert.equal(response.statusCode, 503);
+});
+
+test("admin access accepts SUPER_ADMIN_EMAIL fallback", (t) => {
+  const previousEmail = process.env.ADMIN_EMAIL;
+  const previousSuperEmail = process.env.SUPER_ADMIN_EMAIL;
+  delete process.env.ADMIN_EMAIL;
+  process.env.SUPER_ADMIN_EMAIL = "super@example.com";
+  t.after(() => {
+    if (previousEmail !== undefined) process.env.ADMIN_EMAIL = previousEmail;
+    if (previousSuperEmail === undefined) delete process.env.SUPER_ADMIN_EMAIL;
+    else process.env.SUPER_ADMIN_EMAIL = previousSuperEmail;
+  });
+
+  let nextCalled = false;
+  const response = makeResponse();
+  requireAdmin(
+    { userRole: "admin", userEmail: "super@example.com" },
+    response,
+    () => {
+      nextCalled = true;
+    }
+  );
+
+  assert.equal(nextCalled, true);
+  assert.equal(response.statusCode, null);
 });

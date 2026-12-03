@@ -55,9 +55,13 @@ function promptSecret(label) {
 }
 
 async function setupAdmin() {
-  const email = String(process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+  const email = String(
+    process.env.ADMIN_EMAIL || process.env.SUPER_ADMIN_EMAIL || ""
+  )
+    .trim()
+    .toLowerCase();
   if (!email) {
-    throw new Error("Set ADMIN_EMAIL in backend/.env before running setup.");
+    throw new Error("Set ADMIN_EMAIL or SUPER_ADMIN_EMAIL in backend/.env before running setup.");
   }
 
   const password = await promptSecret("New admin password (12-72 bytes): ");
