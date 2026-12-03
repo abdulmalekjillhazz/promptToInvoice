@@ -63,6 +63,7 @@ test("registration creates a user account and returns an authenticated session",
 
     assert.equal(response.statusCode, 201);
     assert.equal(response.body.success, true);
+    assert.equal(response.body.user.isAdmin, false);
     assert.equal(createdUser.name, "New User");
     assert.equal(createdUser.email, "user@example.com");
     assert.equal(
@@ -95,7 +96,7 @@ test("registration rejects duplicate emails", async () => {
   }
 });
 
-test("login accepts any registered account with its password", async () => {
+test("login returns administrator access only for a provisioned admin role", async () => {
   const originalFindOne = User.findOne;
   const passwordHash = await bcrypt.hash("account-password", 4);
   const user = {
@@ -103,6 +104,7 @@ test("login accepts any registered account with its password", async () => {
     name: "Registered User",
     email: "user@example.com",
     passwordHash,
+    role: "admin",
     tokenVersion: 0,
     createdAt: new Date("2026-01-01T00:00:00.000Z"),
   };
@@ -117,6 +119,7 @@ test("login accepts any registered account with its password", async () => {
     );
     assert.equal(response.statusCode, 200);
     assert.equal(response.body.user.email, "user@example.com");
+    assert.equal(response.body.user.isAdmin, true);
     assert.equal(
       jwt.verify(response.body.token, "test-only-jwt-secret").sub,
       "registered-user-id"

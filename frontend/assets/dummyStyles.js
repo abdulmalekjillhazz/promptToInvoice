@@ -421,7 +421,7 @@ export const dashboardStyles = {
     "inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 transition self-start sm:self-auto",
 
   tableContainer: "overflow-x-auto",
-  table: "w-full",
+  table: "w-full min-w-[720px]",
   tableHead: "bg-slate-50 border-b border-slate-200",
   tableHeaderCell:
     "px-6 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider",
@@ -519,7 +519,7 @@ export const invoicesStyles = {
   tableSubtitleBold: "font-medium text-slate-800",
 
   tableContainer: "overflow-x-auto",
-  table: "w-full",
+  table: "w-full min-w-[760px]",
   tableHead: "bg-slate-50 border-b border-slate-200",
   tableHeaderCell:
     "cursor-pointer px-6 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider hover:bg-slate-100/70 transition-colors",

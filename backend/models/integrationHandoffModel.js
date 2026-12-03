@@ -19,6 +19,12 @@ const integrationHandoffSchema = new mongoose.Schema(
       default: "hisab",
       trim: true,
     },
+    integrationClientId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "IntegrationClient",
+      default: null,
+      index: true,
+    },
     externalRef: {
       type: String,
       default: "",

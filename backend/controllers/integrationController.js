@@ -3,12 +3,15 @@ import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
 import User from "../models/userModel.js";
 import Invoice from "../models/invoiceModel.js";
+import IntegrationClient from "../models/integrationClientModel.js";
 import IntegrationHandoff from "../models/integrationHandoffModel.js";
 import { JWT_SECRET } from "../middleware/requireAuth.js";
 import { publicUser, signToken } from "../utils/authToken.js";
 import {
+  decryptIntegrationSecret,
   getAllowedIntegrationOrigins,
   getConfiguredIntegrationKeys,
+  mergeAllowedOrigins,
   sha256Hex,
   signWebhookPayload,
   validateExternalIntegrationUrl,
@@ -67,7 +70,10 @@ export async function createIntegrationHandoff(req, res) {
       });
     }
 
-    const allowedOrigins = getAllowedIntegrationOrigins();
+    const allowedOrigins = mergeAllowedOrigins(
+      getAllowedIntegrationOrigins(),
+      req.integrationClient?.allowedOrigins || []
+    );
     const returnCheck = validateExternalIntegrationUrl(
       body.returnUrl,
       allowedOrigins,
@@ -111,7 +117,10 @@ export async function createIntegrationHandoff(req, res) {
     const handoff = await IntegrationHandoff.create({
       codeHash: sha256Hex(rawCode),
       userId: user._id,
-      source: String(body.source || "hisab").trim() || "hisab",
+      source:
+        String(body.source || req.integrationClient?.slug || "hisab").trim() ||
+        "hisab",
+      integrationClientId: req.integrationClient?._id || null,
       externalRef: String(body.externalRef || "").trim(),
       draft:
         body.draft && typeof body.draft === "object" && !Array.isArray(body.draft)
@@ -245,7 +254,20 @@ export async function deliverIntegrationWebhook({ handoffId, userId, invoice }) 
       return { attempted: false };
     }
 
-    const allowedOrigins = getAllowedIntegrationOrigins();
+    let client = null;
+    if (handoff.integrationClientId) {
+      client = await IntegrationClient.findById(
+        handoff.integrationClientId
+      ).lean();
+      if (!client || !client.active) {
+        return { attempted: false, error: "Integration client is inactive." };
+      }
+    }
+
+    const allowedOrigins = mergeAllowedOrigins(
+      getAllowedIntegrationOrigins(),
+      client?.allowedOrigins || []
+    );
     const webhookCheck = validateExternalIntegrationUrl(
       handoff.webhookUrl,
       allowedOrigins,
@@ -266,7 +288,11 @@ export async function deliverIntegrationWebhook({ handoffId, userId, invoice }) 
     };
     const bodyString = JSON.stringify(payload);
     const timestamp = String(Math.floor(Date.now() / 1000));
+    const clientWebhookSecret = client?.webhookSecretEncrypted
+      ? decryptIntegrationSecret(client.webhookSecretEncrypted)
+      : "";
     const signingSecret =
+      clientWebhookSecret ||
       process.env.INTEGRATION_WEBHOOK_SECRET?.trim() ||
       getConfiguredIntegrationKeys()[0] ||
       "";

@@ -6,6 +6,13 @@ import { useRouter, usePathname } from 'next/navigation';
 import { appShellStyles } from '@/assets/dummyStyles';
 import { useAuth } from '@/context/AuthContext';
 
+const AdminIcon = ({ className = "w-5 h-5" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.8 7.5 9.5 4.3-1.7 7.5-5 7.5-9.5V6L12 3Z" />
+    <path d="m9 12 2 2 4-4" />
+  </svg>
+);
+
 const DashboardIcon = ({ className = "w-5 h-5" }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -61,6 +68,8 @@ const CollapseIcon = ({ className = "w-4 h-4", collapsed }) => (
 const SidebarLink = ({ to, icon, children, collapsed, isActive, onNavigate }) => (
   <Link
     href={to}
+    aria-label={collapsed ? children : undefined}
+    title={collapsed ? children : undefined}
     className={`
       ${appShellStyles.sidebarLink}
       ${collapsed ? appShellStyles.sidebarLinkCollapsed : ""}
@@ -224,7 +233,7 @@ const AppShell = ({ children }) => {
               </div>
 
               {/* for navigations */}
-              <nav className={appShellStyles.nav}>
+              <nav className={appShellStyles.nav} aria-label="Main navigation">
                 <SidebarLink
                   to="/app/dashboard"
                   icon={<DashboardIcon />}
@@ -261,6 +270,17 @@ const AppShell = ({ children }) => {
                 >
                   Business Profile
                 </SidebarLink>
+                {user?.isAdmin && (
+                  <SidebarLink
+                    to="/app/admin"
+                    icon={<AdminIcon />}
+                    collapsed={collapsed}
+                    isActive={isLinkActive("/app/admin")}
+                    onNavigate={() => setMobileOpen(false)}
+                  >
+                    Admin
+                  </SidebarLink>
+                )}
               </nav>
             </div>
             <div className={appShellStyles.userSection}>
@@ -303,11 +323,13 @@ const AppShell = ({ children }) => {
         </aside>
         {/* mobile view */}
         {mobileOpen && <div className={appShellStyles.mobileOverlay}>
-          <div
+          <button
+            type="button"
+            aria-label="Close navigation menu"
             className={appShellStyles.mobileBackdrop}
             onClick={() => setMobileOpen(false)}
           />
-          <div className={appShellStyles.mobileSidebar}>
+          <div id="mobile-navigation" className={appShellStyles.mobileSidebar}>
             <div className={appShellStyles.mobileHeader}>
               <Link href='/' className={appShellStyles.mobileLogoLink}
                 onClick={() => setMobileOpen(false)}>
@@ -316,7 +338,11 @@ const AppShell = ({ children }) => {
                   PromptToInvoice
                 </span>
               </Link>
-              <button onClick={() => setMobileOpen(false)} className={appShellStyles.mobileCloseButton}
+              <button
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={() => setMobileOpen(false)}
+                className={appShellStyles.mobileCloseButton}
               >
                 <svg
                   className={appShellStyles.mobileCloseIcon}
@@ -331,7 +357,7 @@ const AppShell = ({ children }) => {
             </div>
 
             {/* navigations */}
-            <nav className={appShellStyles.mobileNav}>
+            <nav className={appShellStyles.mobileNav} aria-label="Main navigation">
               <Link
                 onClick={() => setMobileOpen(false)}
                 href="/app/dashboard"
@@ -376,6 +402,19 @@ const AppShell = ({ children }) => {
                 {" "}
                 <ProfileIcon /> Business Profile
               </Link>
+              {user?.isAdmin && (
+                <Link
+                  onClick={() => setMobileOpen(false)}
+                  href="/app/admin"
+                  aria-current={isLinkActive("/app/admin") ? "page" : undefined}
+                  className={`${appShellStyles.mobileNavLink} ${isLinkActive("/app/admin")
+                      ? appShellStyles.mobileNavLinkActive
+                      : appShellStyles.mobileNavLinkInactive
+                    }`}
+                >
+                  <AdminIcon /> Admin
+                </Link>
+              )}
             </nav>
             <div className={appShellStyles.mobileLogoutSection}>
               <button type="button" onClick={() => {
@@ -402,7 +441,9 @@ const AppShell = ({ children }) => {
               <div className={appShellStyles.headerContent}>
                 <button
                   type="button"
-                  aria-label="Open navigation menu"
+                  aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+                  aria-expanded={mobileOpen}
+                  aria-controls="mobile-navigation"
                   onClick={() => setMobileOpen(true)}
                   className={appShellStyles.mobileMenuButton}
                 >

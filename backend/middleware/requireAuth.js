@@ -56,6 +56,7 @@ export async function requireAuth(req, res, next) {
 
     req.userId = payload.sub;
     req.userEmail = payload.email;
+    req.userRole = user.role || "user";
     return next();
   } catch (err) {
     console.error("Authentication session lookup failed:", err);
