@@ -9,8 +9,7 @@ const Footer = () => {
     <footer className={footerStyles.footer}>
       <div className={footerStyles.container}>
         <div className={footerStyles.copyright}>
-          &copy; {new Date().getFullYear()} PromptToInvoice. Built for clear,
-          human-friendly billing.
+          &copy; {new Date().getFullYear()} PromptToInvoice
         </div>
 
         <div className={footerStyles.links}>

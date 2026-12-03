@@ -89,8 +89,8 @@ const AiInvoiceModal = ({ open, onClose, onGenerate, initialText = "" }) => {
           <div>
             <h3 className={aiInvoiceModalStyles.title}>Create Invoice with AI</h3>
             <p className={aiInvoiceModalStyles.description}>
-              Paste notes or upload a receipt, PDF, or CSV. We will extract the
-              seller, client, line items, and prices into a draft.
+              Paste invoice details or upload a receipt, PDF, or CSV to extract
+              client info, line items, and totals into an editable draft.
             </p>
           </div>
 
@@ -178,12 +178,8 @@ Example: Make an invoice from this receipt. Use today's date and set payment due
             );
           })()}
           <p className="text-xs text-gray-500">
-            PDF, JPG, PNG, WebP, TXT, or CSV | one file | 5 MB maximum.
-            Files are sent to Gemini for extraction and are not saved by this app.
-          </p>
-          <p className="text-xs text-gray-500">
-            Saved business logo, stamp, and signature are reused automatically.
-            If any are missing, add them in the invoice editor before printing or saving as PDF.
+            PDF, JPG, PNG, WebP, TXT, or CSV (max 5 MB). Saved business logo,
+            stamp, and signature are applied automatically.
           </p>
         </div>
 

@@ -207,9 +207,9 @@ const Dashboard = () => {
   return (
     <div className={dashboardStyles.pageContainer}>
       <div className={dashboardStyles.headerContainer}>
-        <h1 className={dashboardStyles.headerTitle}>Dashboard Overview</h1>
+        <h1 className={dashboardStyles.headerTitle}>Dashboard</h1>
         <p className={dashboardStyles.headerSubtitle}>
-          Track your billing activity, paid totals, and open invoices in one place.
+          Summary of your invoices, paid revenue, and open balances.
         </p>
       </div>
 

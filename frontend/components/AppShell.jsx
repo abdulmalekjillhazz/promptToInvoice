@@ -195,8 +195,6 @@ const AppShell = ({ children }) => {
               : appShellStyles.sidebarExpanded
             }`}
         >
-          <div className={appShellStyles.sidebarGradient}></div>
-
           <div className={appShellStyles.sidebarContainer}>
             <div>
               <div
@@ -436,7 +434,7 @@ const AppShell = ({ children }) => {
                     </span>
                   </h2>
                   <p className={appShellStyles.welcomeSubtitle}>
-                    Create, track, and send invoices effortlessly
+                    Manage your invoices and business profile
                   </p>
                 </div>
               </div>
@@ -464,9 +462,7 @@ const AppShell = ({ children }) => {
           <div className={appShellStyles.userAvatarContainer}>
           <div className={appShellStyles.userAvatar}>
            {initials()}
-           <div className={appShellStyles.userAvatarBorder} />
           </div>
-          <div className={appShellStyles.userStatus}></div>
           </div>
           </div>
             </div>

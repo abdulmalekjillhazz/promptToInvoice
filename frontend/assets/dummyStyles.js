@@ -29,7 +29,7 @@ export const businessProfileStyles = {
   headerSubtitle: "mt-1.5 text-sm sm:text-base text-slate-600 max-w-2xl",
 
   cardContainer:
-    "bg-white rounded-2xl p-5 sm:p-6 lg:p-8 border border-slate-200 shadow-sm",
+    "bg-white rounded-xl p-5 sm:p-6 lg:p-8 border border-slate-200",
   cardHeaderContainer: "flex items-center gap-3 mb-6",
   cardIconContainer: "p-2.5 rounded-xl flex items-center justify-center",
   cardTitle: "text-lg sm:text-xl font-semibold text-slate-900",
@@ -46,11 +46,11 @@ export const businessProfileStyles = {
     "w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-600 transition",
 
   uploadArea:
-    "border-2 border-dashed border-slate-300 rounded-2xl p-5 sm:p-6 bg-slate-50/50 transition-colors hover:border-slate-400 hover:bg-slate-50 group",
+    "border border-dashed border-slate-300 rounded-xl p-5 sm:p-6 bg-slate-50 transition-colors hover:border-slate-400 group",
   uploadIconContainer:
-    "w-12 h-12 mx-auto rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 shadow-sm",
+    "w-11 h-11 mx-auto rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-500",
   uploadSmallIconContainer:
-    "w-11 h-11 mx-auto rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 shadow-sm",
+    "w-10 h-10 mx-auto rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-500",
   uploadTextTitle: "text-sm font-semibold text-slate-900",
   uploadTextSubtitle: "text-xs text-slate-500 mt-1",
 
@@ -68,13 +68,13 @@ export const businessProfileStyles = {
   removeButton:
     "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 transition font-medium text-sm",
 
-  taxContainer: "bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200",
+  taxContainer: "bg-slate-50 rounded-xl p-5 sm:p-6 border border-slate-200",
   taxInput:
     "w-28 rounded-xl border border-slate-300 px-3.5 py-2.5 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-600 transition font-semibold text-center",
   taxHelpText: "text-xs sm:text-sm text-slate-500 mt-3 leading-relaxed",
 
   actionContainer:
-    "bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm",
+    "bg-white rounded-xl p-5 sm:p-6 border border-slate-200",
   actionInnerContainer:
     "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4",
   actionButtonGroup:
@@ -337,7 +337,7 @@ export const appShellStyles = {
     "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-rose-600 hover:bg-rose-50 transition",
 
   header:
-    "flex flex-col sm:flex-row sm:items-center justify-between px-4 sm:px-6 lg:px-8 bg-white/95 border-b border-slate-200 sticky top-0 z-40 transition-shadow min-h-[72px]",
+    "flex flex-col sm:flex-row sm:items-center justify-between px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200 sticky top-0 z-40 min-h-[72px]",
   headerScrolled: "shadow-sm",
   headerNotScrolled: "shadow-none",
   headerTopSection:
@@ -574,33 +574,32 @@ export const invoicesStyles = {
 };
 
 export const featuresStyles = {
-  section: "py-20 sm:py-24 bg-white border-t border-slate-200/80",
+  section: "py-16 sm:py-20 bg-white border-t border-slate-200",
   backgroundBlob1: "hidden",
   backgroundBlob2: "hidden",
   backgroundBlob3: "hidden",
 
   container: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
 
-  headerContainer: "text-center max-w-2xl mx-auto mb-14 sm:mb-16",
-  badge:
-    "inline-flex items-center px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 mb-5",
-  badgeDot: "w-2 h-2 bg-blue-600 rounded-full mr-2",
-  badgeText: "text-xs sm:text-sm font-semibold text-blue-700",
+  headerContainer: "max-w-2xl mb-10 sm:mb-12",
+  badge: "hidden",
+  badgeDot: "hidden",
+  badgeText: "hidden",
   title:
-    "text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight",
-  titleGradient: "text-blue-600",
+    "text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight",
+  titleGradient: "text-slate-900",
   subtitle:
-    "mt-4 text-base sm:text-lg text-slate-600 leading-relaxed",
+    "mt-3 text-base text-slate-600 leading-relaxed",
 
-  featuresGrid: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8",
+  featuresGrid: "grid grid-cols-1 md:grid-cols-3 gap-6",
 
   featureCard:
-    "group bg-slate-50/70 hover:bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 hover:border-slate-300 shadow-sm hover:shadow-md transition-all duration-200",
+    "bg-white rounded-xl p-6 border border-slate-200",
   featureCardGradient: "hidden",
   featureCardBorder: "hidden",
-  featureCardContent: "flex flex-col gap-4",
+  featureCardContent: "flex flex-col gap-3.5",
   featureCardIconContainer:
-    "w-11 h-11 flex items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm",
+    "w-10 h-10 flex items-center justify-center rounded-lg bg-slate-100 text-slate-700",
   featureCardTextContainer: "flex-1 min-w-0",
   featureCardTitle:
     "text-lg sm:text-xl font-semibold text-slate-900",
@@ -620,7 +619,7 @@ export const featuresStyles = {
 
 export const heroStyles = {
   section:
-    "relative pt-24 pb-16 sm:pt-28 sm:pb-24 bg-slate-50 overflow-x-clip",
+    "relative pt-24 pb-16 sm:pt-28 sm:pb-20 bg-slate-50",
 
   bgElement1: "hidden",
   bgElement2: "hidden",
@@ -630,35 +629,32 @@ export const heroStyles = {
   container: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
   grid: "grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center",
 
-  content: "lg:col-span-6 space-y-7",
-  contentInner: "space-y-6",
+  content: "lg:col-span-6 space-y-6",
+  contentInner: "space-y-5",
 
-  badge:
-    "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm",
-  badgeDot: "w-2 h-2 rounded-full bg-emerald-500",
-  badgeText: "text-xs sm:text-sm font-medium text-slate-700",
+  badge: "hidden",
+  badgeDot: "hidden",
+  badgeText: "hidden",
 
   heading:
-    "text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-slate-900",
+    "text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-slate-900",
   headingLine1: "text-slate-900",
-  headingLine2: "text-blue-600",
-  headingLine3: "text-slate-900",
+  headingLine2: "text-slate-900",
+  headingLine3: "text-blue-600",
 
   description:
-    "text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-xl",
+    "text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl",
   descriptionHighlight: "font-semibold text-slate-900",
 
-  ctaContainer: "flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4",
+  ctaContainer: "flex flex-col sm:flex-row sm:items-center gap-3",
   primaryButton:
-    "group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-blue-600 text-white text-sm sm:text-base font-semibold shadow-sm hover:bg-blue-700 transition",
+    "inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 text-white text-sm sm:text-base font-semibold hover:bg-blue-700 transition",
   primaryButtonOverlay: "hidden",
   primaryButtonText: "",
-  primaryButtonIcon:
-    "w-4 h-4 group-hover:translate-x-0.5 transition-transform",
+  primaryButtonIcon: "w-4 h-4",
   secondaryButton:
-    "group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm sm:text-base font-semibold shadow-sm hover:bg-slate-50 hover:border-slate-400 transition",
-  secondaryButtonIcon:
-    "w-4 h-4 group-hover:translate-y-0.5 transition-transform",
+    "inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm sm:text-base font-medium hover:bg-slate-50 transition",
+  secondaryButtonIcon: "w-4 h-4",
 
   featuresGrid:
     "grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-200/80",
@@ -675,7 +671,7 @@ export const heroStyles = {
   demoContainer: "relative w-full",
 
   demoCard:
-    "bg-white rounded-2xl shadow-lg border border-slate-200 p-5 sm:p-7 w-full",
+    "bg-white rounded-xl border border-slate-200 p-5 sm:p-6 w-full",
   cardHeader:
     "flex flex-col xs:flex-row items-start xs:items-center justify-between pb-5 border-b border-slate-200 gap-3",
   cardLogoContainer: "flex items-center gap-3",
@@ -832,32 +828,31 @@ export const invoicePreviewStyles = {
 };
 
 export const pricingStyles = {
-  section: "py-20 sm:py-24 bg-slate-50 border-t border-slate-200/80",
+  section: "py-16 sm:py-20 bg-slate-50 border-t border-slate-200",
   bgElement1: "hidden",
   bgElement2: "hidden",
   bgElement3: "hidden",
 
   container: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
 
-  headerContainer: "text-center max-w-2xl mx-auto mb-12 sm:mb-14",
-  badge:
-    "inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm mb-5",
-  badgeDot: "w-2 h-2 bg-blue-600 rounded-full mr-2",
-  badgeText: "text-xs sm:text-sm font-semibold text-slate-700",
+  headerContainer: "max-w-2xl mb-10 sm:mb-12",
+  badge: "hidden",
+  badgeDot: "hidden",
+  badgeText: "hidden",
   title:
-    "text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-4",
-  titleGradient: "text-blue-600",
+    "text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3",
+  titleGradient: "text-slate-900",
   description:
-    "text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto mb-7",
+    "text-base text-slate-600 leading-relaxed mb-6",
 
   billingToggle:
-    "inline-flex flex-wrap items-center justify-center gap-1 bg-white rounded-2xl p-1.5 border border-slate-200 shadow-sm",
+    "inline-flex flex-wrap items-center gap-1 bg-white rounded-xl p-1 border border-slate-200",
   billingButton:
-    "inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition",
-  billingButtonActive: "bg-blue-600 text-white shadow-sm",
+    "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition",
+  billingButtonActive: "bg-slate-900 text-white",
   billingButtonInactive: "text-slate-600 hover:text-slate-900",
   billingBadge:
-    "text-xs font-semibold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full whitespace-nowrap",
+    "text-xs font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md whitespace-nowrap",
 
   grid: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch",
 
@@ -877,33 +872,33 @@ export const pricingStyles = {
 };
 
 export const pricingCardStyles = {
-  card: "relative bg-white rounded-2xl p-6 sm:p-8 border flex flex-col justify-between transition-shadow duration-200",
-  cardPopular: "border-2 border-blue-600 shadow-lg",
-  cardRegular: "border-slate-200 shadow-sm hover:shadow-md",
+  card: "relative bg-white rounded-xl p-6 border flex flex-col justify-between",
+  cardPopular: "border-2 border-blue-600",
+  cardRegular: "border-slate-200",
 
-  popularBadge: "mb-4 flex justify-center",
+  popularBadge: "mb-3 flex justify-start",
   popularBadgeContent:
-    "bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-full text-xs font-semibold",
+    "bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-md text-xs font-medium",
 
   gradientOverlay: "hidden",
   animatedBorder: "hidden",
 
   content: "flex flex-col flex-1",
 
-  header: "text-center mb-6",
-  title: "text-xl sm:text-2xl font-bold",
+  header: "mb-5",
+  title: "text-lg font-semibold",
   titlePopular: "text-slate-900",
   titleRegular: "text-slate-900",
-  description: "text-sm text-slate-600 mt-1.5",
+  description: "text-sm text-slate-600 mt-1",
 
-  priceContainer: "text-center mb-6 pb-6 border-b border-slate-100",
-  priceWrapper: "flex items-baseline justify-center gap-1",
-  price: "text-4xl font-bold tracking-tight",
-  pricePopular: "text-blue-600",
+  priceContainer: "mb-5 pb-5 border-b border-slate-100",
+  priceWrapper: "flex items-baseline gap-1",
+  price: "text-3xl font-bold tracking-tight",
+  pricePopular: "text-slate-900",
   priceRegular: "text-slate-900",
   period: "text-slate-500 text-sm font-medium",
   annualBadge:
-    "text-xs text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mt-2 inline-block",
+    "text-xs text-slate-600 font-medium mt-1.5 inline-block",
 
   featuresList: "space-y-3 mb-7 flex-1",
   featureItem: "flex items-start gap-2.5 text-slate-600",
@@ -955,7 +950,7 @@ export const authStyles = {
 
 export const navbarStyles = {
   header:
-    "fixed top-0 w-full z-30 bg-white/95 border-b border-slate-200",
+    "fixed top-0 w-full z-30 bg-white border-b border-slate-200",
   container: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
   nav: "flex items-center justify-between h-16",
 

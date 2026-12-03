@@ -9,15 +9,7 @@ const Hero = () => {
   const router = useRouter();
   const { isSignedIn } = useAuth();
 
-  const handleSignedInPrimary = () => {
-    router.push("/app/create-invoice");
-  };
-
-  const handleSignedOutPrimary = () => {
-    router.push("/signup");
-  };
-
-  const handleDemoAction = () => {
+  const handlePrimaryAction = () => {
     router.push(isSignedIn ? "/app/create-invoice" : "/signup");
   };
 
@@ -25,39 +17,30 @@ const Hero = () => {
     <section className={heroStyles.section}>
       <div className={heroStyles.container}>
         <div className={heroStyles.grid}>
-          {/* LEFT SIDE */}
+          {/* Left column */}
           <div className={heroStyles.content}>
             <div className={heroStyles.contentInner}>
-              <div className={heroStyles.badge}>
-                <div className={heroStyles.badgeDot} />
-                <span className={heroStyles.badgeText}>
-                  Built for freelancers, studios &amp; small teams
-                </span>
-              </div>
-
               <h1 className={heroStyles.heading}>
-                <span className={heroStyles.headingLine1}>Turn plain notes</span>
-                <br />
-                <span className={heroStyles.headingLine2}>into client-ready</span>
-                <br />
+                <span className={heroStyles.headingLine1}>Turn project notes </span>
+                <span className={heroStyles.headingLine2}>into client-ready </span>
                 <span className={heroStyles.headingLine3}>invoices.</span>
               </h1>
 
               <p className={heroStyles.description}>
-                Paste an email, project brief, or receipt.{" "}
+                Paste an email, receipt, or project summary, or fill in your
+                own line items.{" "}
                 <span className={heroStyles.descriptionHighlight}>
                   PromptToInvoice
                 </span>{" "}
-                pulls out the line items, applies your tax defaults, and formats
-                a clean PDF invoice in seconds.
+                calculates totals and tax, applies your business branding, and
+                exports an A4 PDF.
               </p>
 
-              {/* CTA */}
               <div className={heroStyles.ctaContainer}>
                 <SignedIn>
                   <button
                     type="button"
-                    onClick={handleSignedInPrimary}
+                    onClick={handlePrimaryAction}
                     className={heroStyles.primaryButton}
                   >
                     <span>Create invoice</span>
@@ -76,10 +59,10 @@ const Hero = () => {
                 <SignedOut>
                   <button
                     type="button"
-                    onClick={handleSignedOutPrimary}
+                    onClick={handlePrimaryAction}
                     className={heroStyles.primaryButton}
                   >
-                    <span>Start free</span>
+                    <span>Get started</span>
                     <svg
                       className={heroStyles.primaryButtonIcon}
                       viewBox="0 0 24 24"
@@ -93,86 +76,22 @@ const Hero = () => {
                 </SignedOut>
 
                 <a href="#features" className={heroStyles.secondaryButton}>
-                  <span>See how it works</span>
-                  <svg
-                    className={heroStyles.secondaryButtonIcon}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                  </svg>
+                  <span>How it works</span>
                 </a>
-              </div>
-
-              {/* Highlights */}
-              <div className={heroStyles.featuresGrid}>
-                {[
-                  {
-                    label: "AI extraction",
-                    desc: "Reads text, PDFs & receipts",
-                    icon: (
-                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                        <polyline points="14 2 14 8 20 8" />
-                        <line x1="16" y1="13" x2="8" y2="13" />
-                        <line x1="16" y1="17" x2="8" y2="17" />
-                      </svg>
-                    ),
-                  },
-                  {
-                    label: "Instant math",
-                    desc: "Accurate subtotals & tax",
-                    icon: (
-                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                        <rect x="4" y="2" width="16" height="20" rx="2" />
-                        <line x1="8" y1="6" x2="16" y2="6" />
-                        <line x1="8" y1="11" x2="10" y2="11" />
-                        <line x1="14" y1="11" x2="16" y2="11" />
-                        <line x1="8" y1="15" x2="10" y2="15" />
-                        <line x1="14" y1="15" x2="16" y2="15" />
-                      </svg>
-                    ),
-                  },
-                  {
-                    label: "Print & PDF ready",
-                    desc: "Logo, stamp & signature",
-                    icon: (
-                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                        <polyline points="6 9 6 2 18 2 18 9" />
-                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                        <rect x="6" y="14" width="12" height="8" />
-                      </svg>
-                    ),
-                  },
-                ].map((feature) => (
-                  <div key={feature.label} className={heroStyles.featureItem}>
-                    <div className={heroStyles.featureIcon}>{feature.icon}</div>
-                    <div className={heroStyles.featureText}>
-                      <div className={heroStyles.featureLabel}>
-                        {feature.label}
-                      </div>
-                      <div className={heroStyles.featureDesc}>
-                        {feature.desc}
-                      </div>
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
           </div>
 
-          {/* RIGHT SIDE: Clean Sample Invoice Preview */}
+          {/* Right column: clean sample invoice preview */}
           <div className={heroStyles.demoColumn}>
             <div className={heroStyles.demoContainer}>
               <div className={heroStyles.demoCard}>
                 <div className={heroStyles.cardHeader}>
                   <div className={heroStyles.cardLogoContainer}>
-                    <div className={heroStyles.cardLogo}>AC</div>
+                    <div className={heroStyles.cardLogo}>NS</div>
                     <div>
                       <div className={heroStyles.cardClientName}>
-                        Acme Corporation LLC
+                        Northstar Studio LLC
                       </div>
                       <div className={heroStyles.cardClientGst}>
                         EIN: 12-3456789
@@ -200,7 +119,6 @@ const Hero = () => {
                   ].map((item) => (
                     <div key={item.description} className={heroStyles.itemRow}>
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className={heroStyles.itemDot} />
                         <span className={heroStyles.itemDescription}>
                           {item.description}
                         </span>
@@ -228,33 +146,6 @@ const Hero = () => {
                   <div className={heroStyles.totalRow}>
                     <span className={heroStyles.totalLabel}>Total Due</span>
                     <span className={heroStyles.totalValue}>$3,000.00</span>
-                  </div>
-                </div>
-
-                <div className={heroStyles.actionButtons}>
-                  <button
-                    type="button"
-                    onClick={handleDemoAction}
-                    className={heroStyles.previewButton}
-                  >
-                    Preview PDF
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleDemoAction}
-                    className={heroStyles.sendButton}
-                  >
-                    Try with your text
-                  </button>
-                </div>
-
-                <div className={heroStyles.aiIndicator}>
-                  <div className={heroStyles.aiIndicatorDot} />
-                  <div className={heroStyles.aiIndicatorContent}>
-                    <span>Parsed from note:</span>
-                    <span className={heroStyles.aiIndicatorText}>
-                      &ldquo;Web design $2,500, 2h call $300, hosting $200&rdquo;
-                    </span>
                   </div>
                 </div>
               </div>

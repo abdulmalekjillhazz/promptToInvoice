@@ -2,9 +2,9 @@ import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata = {
-  title: "PromptToInvoice — Clear Invoices from Plain Text",
+  title: "PromptToInvoice | Invoice Generator",
   description:
-    "Turn emails, project notes, or receipts into clean, client-ready PDF invoices in seconds.",
+    "Create, manage, and export client-ready PDF invoices from notes or reference files.",
   icons: {
     icon: "/favicon.svg",
   },

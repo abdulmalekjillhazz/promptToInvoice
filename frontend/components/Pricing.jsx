@@ -24,7 +24,7 @@ const PricingCard = ({
       {isPopular && (
         <div className={pricingCardStyles.popularBadge}>
           <span className={pricingCardStyles.popularBadgeContent}>
-            Most Popular
+            Recommended
           </span>
         </div>
       )}
@@ -58,7 +58,7 @@ const PricingCard = ({
           )}
         </div>
         {isAnnual && (
-          <div className={pricingCardStyles.annualBadge}>Save 20% annually</div>
+          <div className={pricingCardStyles.annualBadge}>Billed annually</div>
         )}
       </div>
 
@@ -105,7 +105,7 @@ const PricingCard = ({
             }`}
           >
             <span className={pricingCardStyles.ctaButtonText}>
-              {isPopular ? "Get started" : "Choose plan"}
+              {isPopular ? "Open workspace" : "Choose plan"}
             </span>
           </button>
         </SignedIn>
@@ -127,7 +127,7 @@ const PricingCard = ({
             }`}
           >
             <span className={pricingCardStyles.ctaButtonText}>
-              {title === "Starter" ? "Start free" : "Sign in to get started"}
+              {title === "Starter" ? "Start free" : "Sign in"}
             </span>
           </button>
         </SignedOut>
@@ -147,13 +147,13 @@ const Pricing = () => {
         title: "Starter",
         price: "$0",
         period: "month",
-        description: "For freelancers and solo projects getting started.",
+        description: "Manual invoice drafting and business profile defaults.",
         features: [
-          "5 invoices per month",
-          "Plain-text AI invoice parsing",
-          "Clean A4 PDF export",
-          "Saved business profile & logo",
-          "USD & EUR currency support",
+          "Manual invoice creation and editing",
+          "Saved business profile, logo, stamp, and signature",
+          "Automatic tax and line-item totals",
+          "USD and EUR currency support",
+          "Print-ready A4 PDF export",
         ],
         isPopular: false,
       },
@@ -161,14 +161,12 @@ const Pricing = () => {
         title: "Professional",
         price: "$29",
         period: "month",
-        description: "For growing studios, consultants, and small teams.",
+        description: "Adds AI invoice extraction from notes, receipts, and PDFs.",
         features: [
-          "Unlimited invoices",
-          "Document, receipt & CSV AI parsing",
-          "Custom stamp & digital signature",
+          "Everything in Starter",
+          "AI extraction from text notes, receipts, PDFs, and CSVs",
+          "Invoice status and payment tracking",
           "Priority email support",
-          "Invoice status & payment tracking",
-          "Up to 3 team members",
         ],
         isPopular: true,
       },
@@ -176,14 +174,11 @@ const Pricing = () => {
         title: "Enterprise",
         price: "$99",
         period: "month",
-        description: "For organizations with custom billing workflows.",
+        description: "Higher-volume billing and dedicated onboarding.",
         features: [
           "Everything in Professional",
-          "Unlimited team members",
-          "Custom approval workflows",
+          "High-volume AI document extraction",
           "Dedicated onboarding support",
-          "SLA guarantee",
-          "Custom branding options",
         ],
         isPopular: false,
       },
@@ -193,13 +188,13 @@ const Pricing = () => {
         title: "Starter",
         price: "$0",
         period: "month",
-        description: "For freelancers and solo projects getting started.",
+        description: "Manual invoice drafting and business profile defaults.",
         features: [
-          "5 invoices per month",
-          "Plain-text AI invoice parsing",
-          "Clean A4 PDF export",
-          "Saved business profile & logo",
-          "USD & EUR currency support",
+          "Manual invoice creation and editing",
+          "Saved business profile, logo, stamp, and signature",
+          "Automatic tax and line-item totals",
+          "USD and EUR currency support",
+          "Print-ready A4 PDF export",
         ],
         isPopular: false,
         isAnnual: false,
@@ -208,14 +203,12 @@ const Pricing = () => {
         title: "Professional",
         price: "$24",
         period: "month",
-        description: "For growing studios, consultants, and small teams.",
+        description: "Adds AI invoice extraction from notes, receipts, and PDFs.",
         features: [
-          "Unlimited invoices",
-          "Document, receipt & CSV AI parsing",
-          "Custom stamp & digital signature",
+          "Everything in Starter",
+          "AI extraction from text notes, receipts, PDFs, and CSVs",
+          "Invoice status and payment tracking",
           "Priority email support",
-          "Invoice status & payment tracking",
-          "Up to 3 team members",
         ],
         isPopular: true,
         isAnnual: true,
@@ -224,14 +217,11 @@ const Pricing = () => {
         title: "Enterprise",
         price: "$79",
         period: "month",
-        description: "For organizations with custom billing workflows.",
+        description: "Higher-volume billing and dedicated onboarding.",
         features: [
           "Everything in Professional",
-          "Unlimited team members",
-          "Custom approval workflows",
+          "High-volume AI document extraction",
           "Dedicated onboarding support",
-          "SLA guarantee",
-          "Custom branding options",
         ],
         isPopular: false,
         isAnnual: true,
@@ -257,18 +247,10 @@ const Pricing = () => {
     <section id="pricing" className={pricingStyles.section}>
       <div className={pricingStyles.container}>
         <div className={pricingStyles.headerContainer}>
-          <div className={pricingStyles.badge}>
-            <span className={pricingStyles.badgeDot} />
-            <span className={pricingStyles.badgeText}>Transparent Pricing</span>
-          </div>
-
-          <h2 className={pricingStyles.title}>
-            Simple,{" "}
-            <span className={pricingStyles.titleGradient}>Fair Pricing</span>
-          </h2>
+          <h2 className={pricingStyles.title}>Plans</h2>
           <p className={pricingStyles.description}>
-            Start free and upgrade as your billing grows. No hidden fees, no
-            surprise charges.
+            Start free with manual invoicing, or enable AI document extraction
+            when you need it.
           </p>
 
           <div className={pricingStyles.billingToggle}>
@@ -307,41 +289,6 @@ const Pricing = () => {
               onCtaClick={handleCtaClick}
             />
           ))}
-        </div>
-
-        <div className={pricingStyles.additionalInfo}>
-          <div className={pricingStyles.featuresCard}>
-            <h3 className={pricingStyles.featuresTitle}>
-              Included with every plan
-            </h3>
-            <div className={pricingStyles.featuresGrid}>
-              {[
-                "Secure cloud storage",
-                "Mobile & tablet friendly",
-                "Automatic tax calculations",
-                "Reusable business profile",
-                "USD & EUR support",
-                "Print-ready A4 PDFs",
-              ].map((feature) => (
-                <div key={feature} className={pricingStyles.featureItem}>
-                  <div className={pricingStyles.featureDot} />
-                  <span>{feature}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className={pricingStyles.faqCta}>
-          <p className={pricingStyles.faqText}>
-            Need a custom plan for your team?{" "}
-            <a
-              href="mailto:support@prompttoinvoice.com?subject=PromptToInvoice%20Plan%20Inquiry"
-              className={pricingStyles.contactLink}
-            >
-              Contact our team →
-            </a>
-          </p>
         </div>
       </div>
     </section>

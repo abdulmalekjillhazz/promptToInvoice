@@ -1,9 +1,7 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation";
 import { featuresStyles } from "@/assets/dummyStyles";
-import { useAuth } from "@/context/AuthContext";
 
 const FeatureCard = ({ title, desc, icon }) => (
   <div className={featuresStyles.featureCard}>
@@ -18,17 +16,14 @@ const FeatureCard = ({ title, desc, icon }) => (
 );
 
 const Features = () => {
-  const router = useRouter();
-  const { isSignedIn } = useAuth();
-
   const features = [
     {
-      title: "Plain-Text & File Parsing",
-      desc: "Paste messy client notes or upload a receipt, PDF, or CSV. We extract client details, quantities, and rates into an editable draft.",
+      title: "Notes & Receipt Parsing",
+      desc: "Paste client notes or attach a receipt, PDF, or CSV to prefill client details, quantities, and line items into an editable draft.",
       icon: (
         <svg
-          width="22"
-          height="22"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -44,12 +39,12 @@ const Features = () => {
       ),
     },
     {
-      title: "Saved Business Branding",
-      desc: "Store your company address, Tax ID (EIN or VAT), default tax rate, logo, stamp, and signature once—every new invoice reuses them automatically.",
+      title: "Saved Business Profile",
+      desc: "Save your company address, Tax ID (EIN or VAT), default tax rate, logo, stamp, and signature once and reuse them on every invoice.",
       icon: (
         <svg
-          width="22"
-          height="22"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -65,12 +60,12 @@ const Features = () => {
       ),
     },
     {
-      title: "Clean A4 Print & PDF Export",
-      desc: "Review a print-accurate preview with USD and EUR support, update payment statuses, and save crisp A4 PDFs ready for your client.",
+      title: "A4 Print & PDF Export",
+      desc: "Preview exact A4 print formatting with USD and EUR support, track invoice statuses, and print or save a PDF for your client.",
       icon: (
         <svg
-          width="22"
-          height="22"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -90,19 +85,13 @@ const Features = () => {
     <section id="features" className={featuresStyles.section}>
       <div className={featuresStyles.container}>
         <div className={featuresStyles.headerContainer}>
-          <div className={featuresStyles.badge}>
-            <span className={featuresStyles.badgeDot} />
-            <span className={featuresStyles.badgeText}>Thoughtful Workflow</span>
-          </div>
-
           <h2 className={featuresStyles.title}>
-            Built for{" "}
-            <span className={featuresStyles.titleGradient}>Speed &amp; Clarity</span>
+            Everything needed to send accurate invoices
           </h2>
 
           <p className={featuresStyles.subtitle}>
-            Everything you need to go from rough project notes to a clear,
-            accurate invoice—without fighting bloated accounting spreadsheets.
+            Go from rough project notes to a printable invoice with saved
+            branding and automatic totals.
           </p>
         </div>
 
@@ -115,35 +104,6 @@ const Features = () => {
               icon={feature.icon}
             />
           ))}
-        </div>
-
-        <div className={featuresStyles.bottomCtaContainer}>
-          <button
-            type="button"
-            onClick={() =>
-              router.push(isSignedIn ? "/app/create-invoice" : "/signup")
-            }
-            className={featuresStyles.bottomCtaButton}
-          >
-            <span>
-              {isSignedIn
-                ? "Create your next invoice"
-                : featuresStyles.bottomCtaButtonText}
-            </span>
-            <svg
-              className={featuresStyles.bottomCtaButtonIcon}
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </button>
         </div>
       </div>
     </section>

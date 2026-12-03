@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Terms of Service — PromptToInvoice",
+  title: "Terms of Service | PromptToInvoice",
 };
 
 export default function TermsPage() {

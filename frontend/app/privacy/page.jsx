@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Privacy Policy — PromptToInvoice",
+  title: "Privacy Policy | PromptToInvoice",
 };
 
 export default function PrivacyPage() {
