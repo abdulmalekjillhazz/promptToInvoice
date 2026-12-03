@@ -71,6 +71,20 @@ Create a separate Vercel project for the frontend:
 - **Environment Variables:** set `NEXT_PUBLIC_API_BASE_URL` to your deployed backend URL (without a trailing slash), then deploy/redeploy so Next.js bakes the URL into the client bundle.
 - Update `CORS_ALLOWED_ORIGINS` on the backend project to include your frontend's live URL (and redeploy the backend if needed).
 
+## External App Integration (e.g. Hisab ↔ PromptToInvoice)
+
+Set these backend environment variables to allow an external app (like `Hisab`) to open PromptToInvoice via SSO handoff, prefill an invoice draft, receive an automatic signed `POST` webhook on save, and redirect the user back:
+- `HISAB_INTEGRATION_API_KEY` — shared secret sent server-to-server in `x-api-key`
+- `INTEGRATION_ALLOWED_ORIGINS` — comma-separated allowed origins for `returnUrl` and `webhookUrl` (e.g. `https://hisab-rakhbo-nirapod.vercel.app`)
+- `FRONTEND_URL` — public PromptToInvoice frontend URL used for `/sso?code=...`
+- `INTEGRATION_WEBHOOK_SECRET` — optional HMAC-SHA256 secret for `X-PromptToInvoice-Signature` (defaults to `HISAB_INTEGRATION_API_KEY`)
+
+Flow:
+1. `POST /api/integrations/handoff` (header `x-api-key`) → returns `{ redirectUrl, code, handoffId }`.
+2. Redirect the browser to `redirectUrl` (`/sso?code=...`) → exchanges the single-use code and opens `/app/create-invoice`.
+3. Saving the invoice sends a signed `POST` webhook (`invoice.saved`) to `webhookUrl` and lets the user click **Save & Return** back to `returnUrl`.
+4. `GET /api/integrations/invoices/:id` (header `x-api-key`) lets the external server verify or fetch invoice details anytime.
+
 ## Tests
 
 ```bash

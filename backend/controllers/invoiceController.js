@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import Invoice from "../models/invoiceModel.js";
 import path from "path";
 import { computeInvoiceTotals } from "../utils/invoiceMath.js";
+import { deliverIntegrationWebhook } from "./integrationController.js";
 
 const API_BASE = (
   process.env.PUBLIC_API_BASE_URL || "http://localhost:4000"
@@ -222,6 +223,12 @@ export async function createInvoice(req, res) {
       signatureName: body.signatureName || "",
       signatureTitle: body.signatureTitle || "",
       notes: body.notes || body.aiSource || "",
+      externalSource:
+        typeof body.externalSource === "string"
+          ? body.externalSource.trim()
+          : "",
+      externalRef:
+        typeof body.externalRef === "string" ? body.externalRef.trim() : "",
     });
 
     let saved = null;
@@ -253,10 +260,19 @@ export async function createInvoice(req, res) {
       });
     }
 
+    const webhookDelivery = body.handoffId
+      ? await deliverIntegrationWebhook({
+          handoffId: body.handoffId,
+          userId,
+          invoice: saved,
+        })
+      : null;
+
     return res.status(201).json({
       success: true,
       message: "Invoice created",
       data: saved,
+      ...(webhookDelivery ? { webhookDelivery } : {}),
     });
   } catch (err) {
     console.error("createInvoice error:", err);
@@ -467,6 +483,14 @@ export async function updateInvoice(req, res) {
       signatureName: body.signatureName ?? existing.signatureName,
       signatureTitle: body.signatureTitle ?? existing.signatureTitle,
       notes: body.notes ?? body.aiSource ?? existing.notes,
+      externalSource:
+        typeof body.externalSource === "string"
+          ? body.externalSource.trim()
+          : existing.externalSource || "",
+      externalRef:
+        typeof body.externalRef === "string"
+          ? body.externalRef.trim()
+          : existing.externalRef || "",
     };
 
     const updated = await Invoice.findByIdAndUpdate(
@@ -475,10 +499,19 @@ export async function updateInvoice(req, res) {
       { new: true, runValidators: true }
     );
 
+    const webhookDelivery = body.handoffId
+      ? await deliverIntegrationWebhook({
+          handoffId: body.handoffId,
+          userId,
+          invoice: updated,
+        })
+      : null;
+
     return res.status(200).json({
       success: true,
       message: "Invoice updated",
       data: updated,
+      ...(webhookDelivery ? { webhookDelivery } : {}),
     });
   } catch (err) {
     console.error("updateInvoice error:", err);

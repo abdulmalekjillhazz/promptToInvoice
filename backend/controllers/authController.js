@@ -1,32 +1,7 @@
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
 import User from "../models/userModel.js";
 import { JWT_SECRET } from "../middleware/requireAuth.js";
-import { getPasswordHashFingerprint } from "../utils/authToken.js";
-
-const TOKEN_TTL = process.env.JWT_TTL || "7d";
-
-function signToken(user) {
-  return jwt.sign(
-    {
-      sub: user._id.toString(),
-      email: user.email,
-      tokenVersion: Number(user.tokenVersion || 0),
-      passwordHashFingerprint: getPasswordHashFingerprint(user.passwordHash),
-    },
-    JWT_SECRET,
-    { expiresIn: TOKEN_TTL }
-  );
-}
-
-function publicUser(user) {
-  return {
-    id: user._id.toString(),
-    name: user.name,
-    email: user.email,
-    createdAt: user.createdAt,
-  };
-}
+import { publicUser, signToken } from "../utils/authToken.js";
 
 // POST /api/auth/register
 export async function register(req, res) {
@@ -75,7 +50,7 @@ export async function register(req, res) {
 
     return res.status(201).json({
       success: true,
-      token: signToken(user),
+      token: signToken(user, JWT_SECRET),
       user: publicUser(user),
     });
   } catch (err) {
@@ -102,7 +77,7 @@ export async function login(req, res) {
     }
     return res.status(200).json({
       success: true,
-      token: signToken(user),
+      token: signToken(user, JWT_SECRET),
       user: publicUser(user),
     });
   } catch (err) {

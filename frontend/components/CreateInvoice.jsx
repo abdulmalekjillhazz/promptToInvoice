@@ -1,11 +1,18 @@
 "use client";
 
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import React, { useEffect, useState, useCallback, useRef, useMemo, useSyncExternalStore } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import StatusBadge from "@/components/StatusBadge";
 import AiInvoiceModal from "@/components/AiInvoiceModal";
 import { getNavState, setNavState } from "@/lib/navState";
+import {
+  buildReturnUrl,
+  clearIntegrationSession,
+  getIntegrationSession,
+  getIntegrationSessionRaw,
+  parseIntegrationSession,
+} from "@/lib/integrationSession";
 import {
   createInvoiceStyles,
   createInvoiceIconColors,
@@ -253,6 +260,15 @@ export default function CreateInvoice() {
   const [items, setItems] = useState(invoice.items || []);
   const [loading, setLoading] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
+  const integrationRaw = useSyncExternalStore(
+    () => () => {},
+    getIntegrationSessionRaw,
+    () => null
+  );
+  const integrationSession = useMemo(
+    () => parseIntegrationSession(integrationRaw),
+    [integrationRaw]
+  );
   const businessProfileRef = useRef(null);
 
   // profile fetched from server
@@ -620,9 +636,10 @@ export default function CreateInvoice() {
   ]);
 
   /* ---------- Save invoice to backend (POST or PUT) using auth token ---------- */
-  async function handleSave() {
+  async function handleSave({ returnAfterSave = false } = {}) {
     if (!invoice) return;
     setLoading(true);
+    const activeIntegration = getIntegrationSession();
 
     try {
       // Build prepared object but OMIT invoiceNumber when empty so server auto-generates.
@@ -651,6 +668,13 @@ export default function CreateInvoice() {
         signatureTitle: invoice.signatureTitle || "",
         notes: invoice.notes || "",
         localId: invoice.id,
+        ...(activeIntegration
+          ? {
+              handoffId: activeIntegration.handoffId,
+              externalSource: activeIntegration.source || "hisab",
+              externalRef: activeIntegration.externalRef || "",
+            }
+          : {}),
       };
 
       // include invoiceNumber only if provided (we prefill for new invoices)
@@ -728,6 +752,17 @@ export default function CreateInvoice() {
         all.unshift(merged);
       }
       saveStoredInvoices(all);
+
+      if (returnAfterSave && activeIntegration?.returnUrl) {
+        const destination = buildReturnUrl(
+          activeIntegration.returnUrl,
+          merged,
+          activeIntegration.externalRef
+        );
+        clearIntegrationSession();
+        window.location.assign(destination);
+        return;
+      }
 
       alert(`Invoice ${isEditing ? "updated" : "created"} successfully.`);
       router.push("/app/invoices");
@@ -831,6 +866,20 @@ export default function CreateInvoice() {
   /* ---------- JSX (kept structure, invoiceNumber input prefills generated value) ---------- */
   return (
     <div className={createInvoiceStyles.pageContainer}>
+      {integrationSession?.returnUrl && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+          <span>
+            Connected from <strong className="capitalize">{integrationSession.source || "Hisab"}</strong>. Save your invoice to sync back automatically.
+          </span>
+          <a
+            href={integrationSession.returnUrl}
+            onClick={() => clearIntegrationSession()}
+            className="font-semibold text-blue-700 hover:underline"
+          >
+            Back to {integrationSession.source || "Hisab"}
+          </a>
+        </div>
+      )}
       {/* Header Section */}
       <div className={createInvoiceStyles.headerContainer}>
         <div>
@@ -867,7 +916,7 @@ export default function CreateInvoice() {
           </button>
           <button
             type="button"
-            onClick={handleSave}
+            onClick={() => handleSave({ returnAfterSave: false })}
             disabled={loading}
             className={createInvoiceStyles.saveButton}
           >
@@ -878,6 +927,16 @@ export default function CreateInvoice() {
                 ? "Update Invoice"
                 : "Create Invoice"}
           </button>
+          {integrationSession?.returnUrl && (
+            <button
+              type="button"
+              onClick={() => handleSave({ returnAfterSave: true })}
+              disabled={loading}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition disabled:opacity-50"
+            >
+              {loading ? "Saving..." : "Save & Return"}
+            </button>
+          )}
         </div>
       </div>
       {/* Invoice Header Section */}

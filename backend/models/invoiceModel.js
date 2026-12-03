@@ -82,6 +82,8 @@ const invoiceSchema = new mongoose.Schema({
     tax: { type: Number, default: 0 },
     total: { type: Number, default: 0 },
     notes: { type: String, default: "" },
+    externalSource: { type: String, default: "" },
+    externalRef: { type: String, default: "", index: true },
 },{
     timestamps:true
 });

@@ -11,6 +11,7 @@ import authRouter from "./routes/authRouter.js";
 import invoiceRouter from "./routes/invoiceRouter.js";
 import businessProfileRouter from "./routes/businessProfileRouter.js";
 import aiInvoiceRouter from "./routes/aiInvoiceRouter.js";
+import integrationRouter from "./routes/integrationRouter.js";
 
 const app = express();
 const port = Number(process.env.PORT) || 4000;
@@ -76,6 +77,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/invoices", invoiceRouter); // plural
 app.use("/api/businessProfile", businessProfileRouter);
 app.use("/api/ai", aiInvoiceRouter);
+app.use("/api/integrations", integrationRouter);
 
 async function startServer() {
   await connectDB();

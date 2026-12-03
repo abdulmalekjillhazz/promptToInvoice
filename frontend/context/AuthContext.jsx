@@ -171,12 +171,13 @@ export function AuthProvider({ children }) {
       isLoaded,
       isSignedIn: Boolean(token && user),
       getToken,
+      setSession: applySession,
       login,
       register,
       logout,
       signOut: logout,
     }),
-    [user, token, isLoaded, getToken, login, register, logout]
+    [user, token, isLoaded, getToken, applySession, login, register, logout]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -1,10 +1,16 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useEffect, useCallback, useRef, useMemo, useSyncExternalStore } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { invoicePreviewStyles } from "@/assets/dummyStyles";
 import { getNavState, setNavState } from "@/lib/navState";
+import {
+  buildReturnUrl,
+  clearIntegrationSession,
+  getIntegrationSessionRaw,
+  parseIntegrationSession,
+} from "@/lib/integrationSession";
 import { API_BASE, resolveImageUrl } from "@/lib/api";
 import { computeInvoiceTotals, roundCurrency } from "@/lib/invoiceMath.mjs";
 
@@ -143,6 +149,15 @@ export default function InvoicePreview() {
     () => readJSON("business_profile", defaultProfile) || defaultProfile
   );
   const [profileLoading, setProfileLoading] = useState(false);
+  const integrationRaw = useSyncExternalStore(
+    () => () => {},
+    getIntegrationSessionRaw,
+    () => null
+  );
+  const integrationSession = useMemo(
+    () => parseIntegrationSession(integrationRaw),
+    [integrationRaw]
+  );
 
   const prevTitleRef = useRef(
     typeof document !== "undefined" ? document.title : ""
@@ -435,6 +450,26 @@ export default function InvoicePreview() {
           </div>
 
           <div className={invoicePreviewStyles.headerActions}>
+            {integrationSession?.returnUrl && (
+              <button
+                type="button"
+                onClick={() => {
+                  const dest = buildReturnUrl(
+                    integrationSession.returnUrl,
+                    invoice,
+                    integrationSession.externalRef
+                  );
+                  clearIntegrationSession();
+                  window.location.assign(dest);
+                }}
+                className={invoicePreviewStyles.editInvoiceButton}
+              >
+                <ArrowLeftIcon className="w-4 h-4" /> Return to{" "}
+                <span className="capitalize">
+                  {integrationSession.source || "Hisab"}
+                </span>
+              </button>
+            )}
             <button
               onClick={goToEdit}
               className={invoicePreviewStyles.editInvoiceButton}
