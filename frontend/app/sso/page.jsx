@@ -26,6 +26,7 @@ function SsoExchangeHandler() {
   useEffect(() => {
     if (validationError || startedRef.current) return;
     startedRef.current = true;
+    router.prefetch("/app/create-invoice");
 
     async function exchange() {
       try {
